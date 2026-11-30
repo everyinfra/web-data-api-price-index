@@ -94,6 +94,12 @@ This DOI is for the Q4 2026 edition. To cite the index without naming an edition
 <https://doi.org/10.5281/zenodo.24453413>, which always opens the latest edition.
 `CITATION.cff` has the same data in machine-readable form.
 
+<!-- company-info -->
+## Company
+
+EveryInfra LLC · 30 N Gould St, Ste N, Sheridan, WY 82801, USA · +1 (307) 418-3419 · [everyinfra.com](https://everyinfra.com)
+<!-- /company-info -->
+
 ## Licence
 
 The tables and the text are licensed under [CC BY 4.0](LICENSE): you can copy and adapt them if you
