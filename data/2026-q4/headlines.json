@@ -2,7 +2,7 @@
   "edition": "Q4 2026",
   "read_date": "22 November 2026",
   "period0": "2026-09-26",
-  "providers": 39,
+  "providers": 26,
   "search": {
     "n": 16,
     "median_entry": 3.0,
@@ -41,52 +41,8 @@
     "n": 10,
     "subscription_only": 6
   },
-  "captcha": {
-    "n": 13,
-    "no_hcaptcha_price": 10,
-    "no_hcaptcha_price_providers": [
-      "2Captcha",
-      "Anti-Captcha",
-      "CapMonster",
-      "CapSolver",
-      "Capzy",
-      "DeathByCaptcha",
-      "NextCaptcha",
-      "NopeCHA",
-      "SolveCaptcha",
-      "TrueCaptcha"
-    ],
-    "hcaptcha_price_providers": [
-      "AZcaptcha",
-      "BestCaptchaSolver",
-      "EzCaptcha"
-    ],
-    "per_type": {
-      "recaptcha_v2": {
-        "n": 11,
-        "median": 1.0
-      },
-      "recaptcha_v3": {
-        "n": 11,
-        "median": 1.0
-      },
-      "turnstile": {
-        "n": 11,
-        "median": 1.2
-      },
-      "hcaptcha": {
-        "n": 3,
-        "median": 2.0
-      },
-      "image": {
-        "n": 10,
-        "median": 0.5
-      }
-    }
-  },
-  "differs_from_period0": 12,
+  "differs_from_period0": 11,
   "differs_list": [
-    "captcha:AZcaptcha",
     "data:Bright Data Web Scraper",
     "data:Firecrawl",
     "data:Oxylabs Web Scraper",
@@ -122,15 +78,13 @@
     ]
   },
   "verification": {
-    "providers_checked_on_archived_page": 37,
+    "providers_checked_on_archived_page": 25,
     "providers_checked_on_archived_data_address": [
-      "Capzy",
       "Jina"
     ]
   },
   "strict": {
     "excluded": [
-      "Capzy",
       "Jina"
     ],
     "search": {
@@ -140,20 +94,15 @@
       "min_entry_provider": "Oxylabs (Google)",
       "median_lowest": 1.498,
       "subscription_only": 6
-    },
-    "captcha": {
-      "n": 12,
-      "no_hcaptcha_price": 9
     }
   },
   "sentences": [
-    "We re-read the public pricing pages of 39 search, scraping and CAPTCHA APIs on 22 November 2026 and converted every price to US dollars per 1,000 calls.",
+    "We re-read the public pricing pages of 26 search and scraping APIs on 22 November 2026 and converted every price to US dollars per 1,000 calls.",
     "The median entry price for a search API is $3.00 per 1,000 searches (16 providers; middle half $1.00–$5.00).",
     "Entry prices run from $0.50 (Jina, converted from token pricing) to $25.00 (SerpApi); the median of the lowest published prices is $1.25.",
     "APIs that return Google results have a median entry price of $1.75 (n = 8); web search APIs built for AI have $5.00 (n = 8).",
     "6 of 16 search APIs and 6 of 10 scraping and platform-data APIs can only be bought as a monthly subscription.",
-    "10 of 13 CAPTCHA solvers show no hCaptcha price on their pricing page.",
-    "Between 13 September and 22 November 2026, 4 of 39 providers changed an entry or lowest price (Exa, Oxylabs Web Scraper, Perplexity, ScrapingBee); archived copies of the earlier pages confirm each change, and every change was a decrease."
+    "Between 13 September and 22 November 2026, 4 of 26 providers changed an entry or lowest price (Exa, Oxylabs Web Scraper, Perplexity, ScrapingBee); archived copies of the earlier pages confirm each change, and every change was a decrease."
   ],
   "vendors": [
     {
@@ -542,195 +491,6 @@
       "archive_url": "https://web.archive.org/web/20261122125536/https://everyinfra.com/en/pricing",
       "sentences": [
         "EveryInfra: $0.56 per 1,000 requests at entry (pay as you go, minimum payment $10.00).",
-        "The page says failed calls are not charged."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "2captcha",
-      "line": "captcha",
-      "provider": "2Captcha",
-      "publisher": false,
-      "source_url": "https://2captcha.com/pricing",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122124804/https://2captcha.com/pricing",
-      "sentences": [
-        "2Captcha, per 1,000 solves at entry: reCAPTCHA v2 $2.99 (lowest $1.00), reCAPTCHA v3 $2.99 (lowest $1.45), Cloudflare Turnstile $1.45, image CAPTCHA $1.00 (lowest $0.50). No price shown for hCaptcha."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "azcaptcha",
-      "line": "captcha",
-      "provider": "AZcaptcha",
-      "publisher": false,
-      "source_url": "https://azcaptcha.com/pricing",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122125244/https://azcaptcha.com/pricing",
-      "sentences": [
-        "AZcaptcha, per 1,000 solves at entry: reCAPTCHA v2 $1.00 (lowest $0.50), reCAPTCHA v3 $1.00 (lowest $0.50), Cloudflare Turnstile $1.00 (lowest $0.50), hCaptcha $1.50, image CAPTCHA $0.40 (lowest $0.20).",
-        "The page says failed calls are not charged."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "anti-captcha",
-      "line": "captcha",
-      "provider": "Anti-Captcha",
-      "publisher": false,
-      "source_url": "https://anti-captcha.com/",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122131859/https://anti-captcha.com/mainpage",
-      "sentences": [
-        "Anti-Captcha, per 1,000 solves at entry: reCAPTCHA v2 $2.00 (lowest $0.95), reCAPTCHA v3 $2.00 (lowest $1.00), Cloudflare Turnstile $2.00, image CAPTCHA $0.70 (lowest $0.50). No price shown for hCaptcha."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "bestcaptchasolver",
-      "line": "captcha",
-      "provider": "BestCaptchaSolver",
-      "publisher": false,
-      "source_url": "https://bestcaptchasolver.com/order",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122125315/https://bestcaptchasolver.com/order",
-      "sentences": [
-        "BestCaptchaSolver, per 1,000 solves at entry: reCAPTCHA v2 $2.00, reCAPTCHA v3 $2.00, Cloudflare Turnstile $1.80, hCaptcha $2.00, image CAPTCHA $0.60."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "capmonster",
-      "line": "captcha",
-      "provider": "CapMonster",
-      "publisher": false,
-      "source_url": "https://capmonster.cloud/en/prices/",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122124934/https://capmonster.cloud/en/prices/",
-      "sentences": [
-        "CapMonster, per 1,000 solves at entry: reCAPTCHA v2 $0.60, reCAPTCHA v3 $0.90, Cloudflare Turnstile $1.30, image CAPTCHA $0.30. No price shown for hCaptcha."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "capsolver",
-      "line": "captcha",
-      "provider": "CapSolver",
-      "publisher": false,
-      "source_url": "https://docs.capsolver.com/en/pricing/",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122124835/https://docs.capsolver.com/en/pricing/",
-      "sentences": [
-        "CapSolver, per 1,000 solves at entry: reCAPTCHA v2 $0.80, reCAPTCHA v3 $1.00, Cloudflare Turnstile $1.20, image CAPTCHA $0.40. No price shown for hCaptcha."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "capzy",
-      "line": "captcha",
-      "provider": "Capzy",
-      "publisher": false,
-      "source_url": "https://capzy.ai/solvers",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122125216/https://capzy.ai/solvers",
-      "sentences": [
-        "Capzy, per 1,000 solves at entry: reCAPTCHA v2 $1.00, reCAPTCHA v3 $1.00, Cloudflare Turnstile $1.20, image CAPTCHA $0.80. No price shown for hCaptcha.",
-        "The page says failed calls are not charged."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "deathbycaptcha",
-      "line": "captcha",
-      "provider": "DeathByCaptcha",
-      "publisher": false,
-      "source_url": "https://deathbycaptcha.com/user-pay",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122125008/https://deathbycaptcha.com/user-pay",
-      "sentences": [
-        "DeathByCaptcha, per 1,000 solves at entry: reCAPTCHA v2 $2.89, reCAPTCHA v3 $2.89, Cloudflare Turnstile $2.89, image CAPTCHA $2.00 (lowest $0.99). No price shown for hCaptcha."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "ezcaptcha",
-      "line": "captcha",
-      "provider": "EzCaptcha",
-      "publisher": false,
-      "source_url": "https://www.ez-captcha.com/",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122125141/https://www.ez-captcha.com/",
-      "sentences": [
-        "EzCaptcha, per 1,000 solves at entry: reCAPTCHA v2 $0.60, reCAPTCHA v3 $1.00, Cloudflare Turnstile $1.00, hCaptcha $3.00. No price shown for image CAPTCHA."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "nextcaptcha",
-      "line": "captcha",
-      "provider": "NextCaptcha",
-      "publisher": false,
-      "source_url": "https://nextcaptcha.com/price",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122125044/https://nextcaptcha.com/price",
-      "sentences": [
-        "NextCaptcha, per 1,000 solves at entry: reCAPTCHA v2 $0.50, reCAPTCHA v3 $1.00 (lowest $0.60), Cloudflare Turnstile $0.60. No price shown for hCaptcha, image CAPTCHA.",
-        "The page says failed calls are not charged."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "nopecha",
-      "line": "captcha",
-      "provider": "NopeCHA",
-      "publisher": false,
-      "source_url": "https://nopecha.com/pricing",
-      "read_at": "2026-11-22 20:31 SGT",
-      "archive_url": "https://web.archive.org/web/20261122125425/https://nopecha.com/pricing",
-      "sentences": [
-        "NopeCHA sells plans by number of solves, not by CAPTCHA type: $0.083 per 1,000 solves at entry, lowest published price $0.017. The pricing page names no CAPTCHA type."
-      ],
-      "conversion": [
-        "daily solve allowance x 30 (a 30-day month, every day used in full)"
-      ]
-    },
-    {
-      "anchor": "solvecaptcha",
-      "line": "captcha",
-      "provider": "SolveCaptcha",
-      "publisher": false,
-      "source_url": "https://solvecaptcha.com/pricing",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122125113/https://solvecaptcha.com/pricing",
-      "sentences": [
-        "SolveCaptcha, per 1,000 solves at entry: reCAPTCHA v2 $0.55, reCAPTCHA v3 $0.80, Cloudflare Turnstile $0.80, image CAPTCHA $0.35. No price shown for hCaptcha.",
-        "The page says failed calls are not charged."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "truecaptcha",
-      "line": "captcha",
-      "provider": "TrueCaptcha",
-      "publisher": false,
-      "source_url": "https://truecaptcha.org/",
-      "read_at": "2026-11-22 20:30 SGT",
-      "archive_url": "https://web.archive.org/web/20261122125356/https://truecaptcha.org/",
-      "sentences": [
-        "TrueCaptcha, per 1,000 solves at entry: image CAPTCHA $0.33. No price shown for reCAPTCHA v2, reCAPTCHA v3, Cloudflare Turnstile, hCaptcha."
-      ],
-      "conversion": []
-    },
-    {
-      "anchor": "everyinfra-captcha",
-      "line": "captcha",
-      "provider": "EveryInfra",
-      "publisher": true,
-      "source_url": "https://everyinfra.com/en/captcha",
-      "read_at": "2026-11-22 20:44 SGT",
-      "archive_url": "https://web.archive.org/web/20261122130009/https://everyinfra.com/en/captcha",
-      "sentences": [
-        "EveryInfra, per 1,000 solves at entry: reCAPTCHA v2 $1.11, reCAPTCHA v3 $1.39, Cloudflare Turnstile $1.53, hCaptcha $4.58, image CAPTCHA $0.83.",
         "The page says failed calls are not charged."
       ],
       "conversion": []

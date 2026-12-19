@@ -32,7 +32,6 @@ PERIOD0 = "2026-09-26"
 READ_DATE_LABEL = "22 November 2026"
 P0_LABEL = "26 September 2026"
 PAID = ("subscription", "prepaid", "payg")
-CAPTCHA_TYPES = ("recaptcha_v2", "recaptcha_v3", "turnstile", "hcaptcha", "image")
 VOLUMES = (10_000, 100_000, 1_000_000)
 INDEX_FIELDS = [
     # the eleven fields of the published row format, in order
@@ -236,9 +235,6 @@ def build(edition: str = EDITION) -> tuple[list[dict], dict]:
         opts = [t for t in tiers if t["line"] == p["line"] and t["provider"] == p["provider"]]
         # "platform" rows only carry billing; "<product>:<mode>" rows are recorded variants
         products = sorted({t["product"] for t in opts if t["product"] != "platform" and ":" not in t["product"]})
-        if p["line"] == "captcha":
-            products = list(CAPTCHA_TYPES) + [x for x in products if x not in CAPTCHA_TYPES
-                                              and any(usable(t) for t in opts if t["product"] == x)]
         for prod in products:
             po = [t for t in opts if t["product"] == prod]
             e, ev, lo, lv = entry_and_lowest(po, p)
@@ -287,7 +283,6 @@ def build(edition: str = EDITION) -> tuple[list[dict], dict]:
     h["strict"] = {
         "excluded": by_data,
         "search": {k: hs["search"][k] for k in ("n", "median_entry", "min_entry", "min_entry_provider", "median_lowest", "subscription_only")},
-        "captcha": {k: hs["captcha"][k] for k in ("n", "no_hcaptcha_price")},
     }
     h["sentences"] = sentences(h)
     h["vendors"] = vendors(rows)
@@ -311,21 +306,12 @@ def moved_field(old: float | None, new: float | None) -> bool:
 def period0_fields(line: str, product: str, prior: dict, ev: float | None, lv: float | None) -> dict:
     if not prior:
         return {"period0_entry_usd_per_1k": None, "period0_lowest_usd_per_1k": None, "change": "new"}
-    if line == "captcha" and product not in CAPTCHA_TYPES:
-        # e.g. plans not tied to one CAPTCHA type: period 0 has no column for them
-        return {"period0_entry_usd_per_1k": None, "period0_lowest_usd_per_1k": None, "change": "new row"}
     if line == "data" and "-" in prior.get("entry_usd_per_1k", ""):
         # period 0 kept one range across several actors or endpoints: not comparable row by row
         return {"period0_entry_usd_per_1k": None, "period0_lowest_usd_per_1k": None, "change": "not comparable"}
-    if line == "captcha":
-        key = {"recaptcha_v2": "v2", "recaptcha_v3": "v3"}.get(product, product)
-        old = prior.get(f"{key}_usd_per_1k", "")
-        lo_old, hi_old = (old.split("-") + [old])[:2] if old else ("", "")
-        pe, pl = num(hi_old), num(lo_old)
-    else:
-        e, low = prior.get("entry_usd_per_1k", ""), prior.get("lowest_usd_per_1k", "")
-        pe = num(e.split("-")[-1]) if e else None
-        pl = num(low.split("-")[0]) if low else None
+    e, low = prior.get("entry_usd_per_1k", ""), prior.get("lowest_usd_per_1k", "")
+    pe = num(e.split("-")[-1]) if e else None
+    pl = num(low.split("-")[0]) if low else None
     same = not moved_field(pe, ev) and not moved_field(pl, lv)
     return {"period0_entry_usd_per_1k": pe, "period0_lowest_usd_per_1k": pl, "change": "same" if same else "differs"}
 
@@ -349,8 +335,6 @@ def headlines(rows: list[dict]) -> dict:
     third = [r for r in rows if not r["publisher"]]
     search = [r for r in third if r["line"] == "search" and r["entry_usd_per_1k"] is not None]
     data_p = {r["provider"]: r for r in third if r["line"] == "data"}
-    cap = [r for r in third if r["line"] == "captcha"]
-    cap_providers = sorted({r["provider"] for r in cap})
     entries = [r["entry_usd_per_1k"] for r in search]
     lows = [r["lowest_usd_per_1k"] for r in search if r["lowest_usd_per_1k"] is not None]
     cheapest = min(search, key=lambda r: r["entry_usd_per_1k"])
@@ -361,12 +345,6 @@ def headlines(rows: list[dict]) -> dict:
         if xs:
             q1, q3 = quartiles(xs) if len(xs) > 1 else (xs[0], xs[0])
             seg[s] = {"n": len(xs), "median": round(statistics.median(xs), 4), "q1": round(q1, 4), "q3": round(q3, 4)}
-    hc = [r for r in cap if r["product"] == "hcaptcha"]
-    per_type = {}
-    for t in CAPTCHA_TYPES:
-        xs = [r["entry_usd_per_1k"] for r in cap if r["product"] == t and r["entry_usd_per_1k"] is not None]
-        if xs:
-            per_type[t] = {"n": len(xs), "median": round(statistics.median(xs), 4)}
     providers_all = sorted({(r["line"], r["provider"]) for r in third})
     differ = sorted({(r["line"], r["provider"]) for r in third if r["change"] not in ("same", "new", "new row", "not comparable")})
     changed = sorted({r["provider"] for r in third if "price_change" in r["change"]})
@@ -390,10 +368,6 @@ def headlines(rows: list[dict]) -> dict:
             "leave_one_out": leave_one_out(search), "segments": seg,
         },
         "data": {"n": len(data_p), "subscription_only": sum(r["subscription_only"] for r in data_p.values())},
-        "captcha": {"n": len(cap_providers), "no_hcaptcha_price": sum(not r["listed"] for r in hc),
-                    "no_hcaptcha_price_providers": sorted(r["provider"] for r in hc if not r["listed"]),
-                    "hcaptcha_price_providers": sorted(r["provider"] for r in hc if r["listed"]),
-                    "per_type": per_type},
         "differs_from_period0": len(differ), "differs_list": [f"{l}:{p}" for l, p in differ],
         "price_changes": {"n": len(changed), "providers": changed, "increases": len(ups),
                           "since": since, "since_label": day_label(since),
@@ -424,7 +398,7 @@ def sentences(h: dict) -> list[str]:
     s, seg = h["search"], h["search"]["segments"]
     derived = ", converted from token pricing" if s["min_entry_derived"] else ""
     out = [
-        f"We re-read the public pricing pages of {h['providers']} search, scraping and CAPTCHA APIs on "
+        f"We re-read the public pricing pages of {h['providers']} search and scraping APIs on "
         f"{h['read_date']} and converted every price to US dollars per 1,000 calls.",
         f"The median entry price for a search API is {usd(s['median_entry'])} per 1,000 searches "
         f"({s['n']} providers; middle half {usd(s['q1_entry'])}–{usd(s['q3_entry'])}).",
@@ -438,8 +412,6 @@ def sentences(h: dict) -> list[str]:
                    f"(n = {g['n']}); web search APIs built for AI have {usd(w['median'])} (n = {w['n']}).")
     out.append(f"{s['subscription_only']} of {s['n']} search APIs and {h['data']['subscription_only']} of "
                f"{h['data']['n']} scraping and platform-data APIs can only be bought as a monthly subscription.")
-    out.append(f"{h['captcha']['no_hcaptcha_price']} of {h['captcha']['n']} CAPTCHA solvers show no hCaptcha "
-               f"price on their pricing page.")
     pc = h["price_changes"]
     direction = "every change was a decrease" if pc["increases"] == 0 else f"{pc['increases']} raised a price"
     start = pc["since_label"].rsplit(" ", 1)[0] if pc["since_label"][-4:] == h["read_date"][-4:] else pc["since_label"]
@@ -452,9 +424,7 @@ def sentences(h: dict) -> list[str]:
 # ---------------------------------------------------------------- per-provider sentences
 
 OPTION_TEXT = {"payg": "pay as you go", "prepaid": "prepaid pack", "subscription": "monthly plan"}
-PLURAL = {"request": "requests", "result": "results", "record": "records", "solve": "solves"}
-TYPE_NAME = {"recaptcha_v2": "reCAPTCHA v2", "recaptcha_v3": "reCAPTCHA v3", "turnstile": "Cloudflare Turnstile",
-             "hcaptcha": "hCaptcha", "image": "image CAPTCHA"}
+PLURAL = {"request": "requests", "result": "results", "record": "records"}
 FAILED_TEXT = {"false": "The page says failed calls are not charged.",
                "true": "The page says failed calls are charged.",
                "partial": "The page says only some kinds of failed call are free of charge."}
@@ -487,31 +457,6 @@ def product_sentence(r: dict, several: bool) -> str:
     return text
 
 
-def captcha_sentence(rs: list[dict]) -> str:
-    name = rs[0]["provider"]
-    typed = [r for r in rs if r["product"] in CAPTCHA_TYPES]
-    other = [r for r in rs if r["product"] not in CAPTCHA_TYPES and r["listed"]]
-    parts = []
-    for r in typed:
-        if r["listed"]:
-            part = f"{TYPE_NAME[r['product']]} {usd(r['entry_usd_per_1k'])}"
-            if differs(r["lowest_usd_per_1k"], r["entry_usd_per_1k"]):
-                part += f" (lowest {usd(r['lowest_usd_per_1k'])})"
-            parts.append(part)
-    missing = [TYPE_NAME[r["product"]] for r in typed if not r["listed"]]
-    if parts:
-        text = f"{name}, per 1,000 solves at entry: " + ", ".join(parts) + "."
-        if missing:
-            text += " No price shown for " + ", ".join(missing) + "."
-        return text
-    if other:
-        r = other[0]
-        text = f"{name} sells plans by number of solves, not by CAPTCHA type: {usd(r['entry_usd_per_1k'])} per 1,000 solves at entry"
-        if differs(r["lowest_usd_per_1k"], r["entry_usd_per_1k"]):
-            text += f", lowest published price {usd(r['lowest_usd_per_1k'])}"
-        return text + ". The pricing page names no CAPTCHA type."
-    return f"{name}: no per-type price on the pricing page."
-
 
 def vendors(rows: list[dict]) -> list[dict]:
     out, seen = [], []
@@ -522,10 +467,7 @@ def vendors(rows: list[dict]) -> list[dict]:
     for line, provider in seen:
         rs = [r for r in rows if r["line"] == line and r["provider"] == provider]
         first = rs[0]
-        if line == "captcha":
-            said = [captcha_sentence(rs)]
-        else:
-            said = [product_sentence(r, len(rs) > 1) for r in rs]
+        said = [product_sentence(r, len(rs) > 1) for r in rs]
         failed = FAILED_TEXT.get(str(first["failed_calls_charged"]).strip().lower())
         if failed:
             said.append(failed)

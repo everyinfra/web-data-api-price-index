@@ -1,17 +1,16 @@
 # Web Data API Price Index
 
-Published list prices of 39 search, scraping and CAPTCHA APIs, read from their public pricing pages
-and converted to US dollars per 1,000 calls. Edition **Q4 2026** (version 2026.Q4), read on
+Published list prices of 26 search and scraping APIs, read from their public pricing pages
+and converted to US dollars per 1,000 calls. Edition **Q4 2026** (version 2026.Q4.1), read on
 22 November 2026.
 
 <!-- HEADLINE:START -->
-We re-read the public pricing pages of 39 search, scraping and CAPTCHA APIs on 22 November 2026 and converted every price to US dollars per 1,000 calls.
+We re-read the public pricing pages of 26 search and scraping APIs on 22 November 2026 and converted every price to US dollars per 1,000 calls.
 The median entry price for a search API is $3.00 per 1,000 searches (16 providers; middle half $1.00–$5.00).
 Entry prices run from $0.50 (Jina, converted from token pricing) to $25.00 (SerpApi); the median of the lowest published prices is $1.25.
 APIs that return Google results have a median entry price of $1.75 (n = 8); web search APIs built for AI have $5.00 (n = 8).
 6 of 16 search APIs and 6 of 10 scraping and platform-data APIs can only be bought as a monthly subscription.
-10 of 13 CAPTCHA solvers show no hCaptcha price on their pricing page.
-Between 13 September and 22 November 2026, 4 of 39 providers changed an entry or lowest price (Exa, Oxylabs Web Scraper, Perplexity, ScrapingBee); archived copies of the earlier pages confirm each change, and every change was a decrease.
+Between 13 September and 22 November 2026, 4 of 26 providers changed an entry or lowest price (Exa, Oxylabs Web Scraper, Perplexity, ScrapingBee); archived copies of the earlier pages confirm each change, and every change was a decrease.
 <!-- HEADLINE:END -->
 
 The text between the two markers above is written by `recompute.py`. A check on every commit
@@ -19,7 +18,7 @@ fails if it does not match the tables.
 
 The same tables are on Hugging Face as a dataset:
 <https://huggingface.co/datasets/everyinfra/web-data-api-price-index>.
-Zenodo keeps a copy of this edition with a DOI: <https://doi.org/10.5281/zenodo.24453414>.
+Zenodo keeps a copy of this edition with a DOI: <https://doi.org/10.5281/zenodo.25420899>.
 The report that explains the numbers is at
 <https://everyinfra.com/en/research/web-data-api-price-index>.
 
@@ -75,8 +74,8 @@ line,provider,source_url,read_at,unit,entry_usd_per_1k,lowest_usd_per_1k,billing
 
 ## The publisher is also a provider
 
-EveryInfra publishes this index and also sells APIs of these three kinds. Its rows are in the tables
-with `publisher = true`, follow the same rules, and are not part of any headline number.
+EveryInfra publishes this index. Its rows are in the tables with `publisher = true`, follow the
+same rules, and are not part of any headline number.
 
 ## Corrections
 
@@ -87,7 +86,7 @@ to partners@everyinfra.com. We reply within two business days. Each correction i
 ## Cite
 
 ```text
-EveryInfra (2026). Web Data API Price Index, Q4 2026 (version 2026.Q4) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24453414
+EveryInfra (2026). Web Data API Price Index, Q4 2026 (version 2026.Q4.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25420899
 ```
 
 This DOI is for the Q4 2026 edition. To cite the index without naming an edition, use

@@ -1,8 +1,8 @@
 {
   "name": "web-data-api-price-index",
   "title": "Web Data API Price Index, Q4 2026",
-  "description": "Published list prices of 39 search, scraping and CAPTCHA APIs, read on 22 November 2026 and converted to US dollars per 1,000 calls.",
-  "version": "2026.Q4",
+  "description": "Published list prices of 26 search and scraping APIs, read on 22 November 2026 and converted to US dollars per 1,000 calls.",
+  "version": "2026.Q4.1",
   "created": "2026-11-22T13:19:50Z",
   "homepage": "https://github.com/everyinfra/web-data-api-price-index",
   "licenses": [
@@ -23,7 +23,6 @@
     "API pricing",
     "search API",
     "web scraping API",
-    "CAPTCHA solver",
     "price index"
   ],
   "resources": [
@@ -39,7 +38,7 @@
           {
             "name": "line",
             "type": "string",
-            "description": "search, data or captcha"
+            "description": "search or data"
           },
           {
             "name": "provider",
@@ -59,7 +58,7 @@
           {
             "name": "unit",
             "type": "string",
-            "description": "What one call is: request, result, record or solve"
+            "description": "What one call is: request, result or record"
           },
           {
             "name": "entry_usd_per_1k",
@@ -193,7 +192,7 @@
           {
             "name": "line",
             "type": "string",
-            "description": "search, data or captcha"
+            "description": "search or data"
           },
           {
             "name": "provider",
@@ -224,7 +223,7 @@
           {
             "name": "unit",
             "type": "string",
-            "description": "What one call is: request, result, record or solve"
+            "description": "What one call is: request, result or record"
           },
           {
             "name": "usd_per_1k",
@@ -318,7 +317,7 @@
           {
             "name": "line",
             "type": "string",
-            "description": "search, data or captcha"
+            "description": "search or data"
           },
           {
             "name": "provider",
@@ -475,7 +474,7 @@
           {
             "name": "line",
             "type": "string",
-            "description": "search, data or captcha"
+            "description": "search or data"
           },
           {
             "name": "provider",
@@ -538,7 +537,7 @@
           {
             "name": "line",
             "type": "string",
-            "description": "search, data or captcha"
+            "description": "search or data"
           },
           {
             "name": "provider",
@@ -553,7 +552,7 @@
           {
             "name": "unit",
             "type": "string",
-            "description": "What one call is: request, result, record or solve"
+            "description": "What one call is: request, result or record"
           },
           {
             "name": "entry_usd_per_1k",
@@ -573,26 +572,6 @@
           {
             "name": "entry_purchase_usd",
             "type": "number"
-          },
-          {
-            "name": "v2_usd_per_1k",
-            "type": "string"
-          },
-          {
-            "name": "v3_usd_per_1k",
-            "type": "string"
-          },
-          {
-            "name": "turnstile_usd_per_1k",
-            "type": "number"
-          },
-          {
-            "name": "hcaptcha_usd_per_1k",
-            "type": "number"
-          },
-          {
-            "name": "image_usd_per_1k",
-            "type": "string"
           }
         ],
         "missingValues": [
